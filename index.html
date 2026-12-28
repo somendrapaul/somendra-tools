@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somendra Paul Studio Tools — Free Designer &amp; Print Tools | ফ্রি ডিজাইন টুলস</title>
+<meta name="description" content="10 free designer and print tools by Somendra Paul Studio, Kolkata: image compressor to KB, passport photo maker, album spread splitter, banner DPI calculator, PDF merge, QR maker and more. Files are processed in your browser — nothing is uploaded.">
+<meta name="theme-color" content="#7a1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Somendra Paul Studio Tools — 100 Tools in 1 (Hero 10 live)">
+<meta property="og:description" content="Free designer & print tools. No sign-up. Your files stay on your phone — nothing is uploaded.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Somendra Paul Studio Tools","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Somendra Paul"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to tools</a>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Somendra Paul Studio Tools home">
+    <span class="brand-mark" aria-hidden="true">S</span>
+    <span class="brand-text"><strong>Somendra Paul</strong><small>Studio Tools · স্টুডিও টুলস</small></span>
+  </a>
+  <nav class="top-actions" aria-label="Main">
+    <a class="top-link" href="https://somendrapaul.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+    <button id="installBtn" class="btn btn-gold btn-small" type="button" hidden>Install App</button>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle night mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ============ HOME ============ -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <p class="hero-kicker">100 Tools in 1 · Hero 10 live now</p>
+    <h1>Free Designer &amp; Print Tools<br><span class="bn">ফ্রি ডিজাইন ও প্রিন্ট টুলস</span></h1>
+    <p class="hero-sub">No sign-up. No watermark. Made in Kolkata by <strong>Somendra Paul Studio</strong> for students, shops, print customers and designers.</p>
+    <div class="privacy-pill" role="note">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span><strong>Private by design:</strong> your files are processed in your browser. Nothing is uploaded to any server.</span>
+    </div>
+    <div class="search-row">
+      <label class="sr-only" for="toolSearch">Search tools</label>
+      <input id="toolSearch" type="search" placeholder="Search tools… e.g. passport, PDF, QR" autocomplete="off">
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="Tool categories"></div>
+  </div>
+
+  <div id="recentWrap" hidden>
+    <h2 class="section-title">Recently used <span class="bn">· সম্প্রতি ব্যবহৃত</span></h2>
+    <div class="grid" id="recentGrid"></div>
+  </div>
+
+  <h2 class="section-title">All tools <span class="bn">· সব টুলস</span></h2>
+  <div class="grid" id="toolGrid"></div>
+  <p id="noResults" class="empty" hidden>No tool matches your search. Try “photo”, “PDF” or “QR”.</p>
+
+  <section class="cta-card">
+    <h2>Need a professional design?</h2>
+    <p>Banners, wedding albums, invitations, branding and festive designs — see real work and send an enquiry.</p>
+    <div class="btn-row">
+      <a class="btn btn-red" href="https://somendrapaul.vercel.app" target="_blank" rel="noopener">View Portfolio</a>
+      <a class="btn btn-wa" href="https://wa.me/917209733998?text=Hello%20Somendra%20Paul%20Studio%2C%20I%20need%20a%20design." target="_blank" rel="noopener">WhatsApp Enquiry</a>
+    </div>
+  </section>
+</section>
+
+<!-- ============ TOOL SHELL (filled by JS templates below) ============ -->
+<section id="view-tool" class="view" hidden>
+  <button class="back-btn" id="backBtn" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    All tools <span class="bn">· সব টুলস</span>
+  </button>
+  <div id="toolMount"></div>
+  <section class="cta-card small">
+    <h2>Like this tool? Share it</h2>
+    <p>Free tools grow by sharing. Send this page to a friend on WhatsApp.</p>
+    <div class="btn-row">
+      <button class="btn btn-wa" id="shareToolBtn" type="button">Share this tool</button>
+      <a class="btn btn-outline" href="https://somendrapaul.vercel.app" target="_blank" rel="noopener">Somendra Paul Portfolio</a>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer class="footer">
+  <p><strong>Somendra Paul Studio Tools</strong> · Kolkata, West Bengal</p>
+  <p class="muted">Files never leave your device. Tools are free for personal and shop use.</p>
+  <p><a href="https://somendrapaul.vercel.app" target="_blank" rel="noopener">Portfolio</a> · <a href="https://wa.me/917209733998" target="_blank" rel="noopener">WhatsApp</a> · <a href="#home">All tools</a></p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
