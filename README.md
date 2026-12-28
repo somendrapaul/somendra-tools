@@ -20,7 +20,7 @@ All file processing happens in the user's browser — nothing is uploaded.
 7. PDF Merge (reorder/remove)
 8. WhatsApp Link Generator (link + QR)
 9. QR Code Generator (colours, up to 2048px PNG)
-10. Festival Greeting Maker (6 Bengali templates, 1080×1080 PNG)
+10. Festival Greeting Maker (6 festival templates, 1080×1080 PNG)
 
 ## Deploy to Vercel (free)
 Option A — GitHub: create repo (e.g. `somendra-tools`), push this folder's contents
@@ -47,4 +47,3 @@ portfolio (somendrapaul.vercel.app).
   may be unreachable and the tool says so.
 - Hash routing (`#tool/...`) means one indexable page for now; per-tool SEO pages
   can be split out in a later phase.
-- Bengali greeting text uses device fonts; rendering is best on Android/Chrome.

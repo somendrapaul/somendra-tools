@@ -20,16 +20,16 @@ const ICONS={
 const icon=n=>`<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">${ICONS[n]||''}</svg>`;
 
 const TOOLS=[
- {id:'compress',cat:'Image',icon:'compress',name:'Image Compressor to KB',bn:'ছবি কমপ্রেস করুন',desc:'Shrink any photo to 20KB, 50KB, 100KB or your own size for forms and uploads.',kw:'compress kb size reduce photo form upload'},
- {id:'passport',cat:'Photo',icon:'passport',name:'Passport Photo Maker',bn:'পাসপোর্ট ছবি বানান',desc:'Crop your photo to passport size and download a print sheet with multiple copies.',kw:'passport photo print sheet id size'},
- {id:'convert',cat:'Image',icon:'convert',name:'JPG / PNG / WebP Converter',bn:'ছবির ফরম্যাট বদলান',desc:'Convert one or many images between JPG, PNG and WebP. Bulk ZIP download included.',kw:'convert jpg png webp format bulk'},
- {id:'split',cat:'Print & Album',icon:'split',name:'Album Spread Splitter',bn:'অ্যালবাম স্প্রেড ভাগ করুন',desc:'Split a 12×36 wedding album spread at the exact centre into left and right 12×18 pages.',kw:'album spread split 12x36 12x18 wedding page'},
- {id:'banner',cat:'Print & Album',icon:'banner',name:'Banner Size & DPI Calculator',bn:'ব্যানার সাইজ ও DPI হিসাব',desc:'Enter banner size and viewing distance — get the right DPI and pixel size for sharp print.',kw:'banner flex dpi pixel size print calculator'},
- {id:'imgpdf',cat:'PDF',icon:'imgpdf',name:'Image to PDF',bn:'ছবি থেকে PDF',desc:'Turn multiple photos into one PDF. Reorder pages, choose A4 or fit-to-image.',kw:'image jpg photo to pdf make'},
- {id:'pdfmerge',cat:'PDF',icon:'pdfmerge',name:'PDF Merge',bn:'PDF জোড়া দিন',desc:'Join multiple PDF files into one. Reorder or remove files before merging.',kw:'merge join combine pdf'},
- {id:'walink',cat:'Business',icon:'wa',name:'WhatsApp Link Generator',bn:'WhatsApp লিংক বানান',desc:'Create a wa.me link with a ready message for your shop, poster or bio.',kw:'whatsapp link wa.me message generator shop'},
- {id:'qr',cat:'Business',icon:'qr',name:'QR Code Generator',bn:'QR কোড বানান',desc:'Make a QR code for any link or text, in your colours, download as PNG.',kw:'qr code generator link upi shop'},
- {id:'greeting',cat:'Social',icon:'greeting',name:'Festival Greeting Maker',bn:'উৎসবের শুভেচ্ছা কার্ড',desc:'Beautiful Bengali festival greeting cards with your name and message. Download and share.',kw:'festival greeting card durga puja diwali eid new year wishes'}
+ {id:'compress',cat:'Image',icon:'compress',name:'Image Compressor to KB',desc:'Shrink any photo to 20KB, 50KB, 100KB or your own size for forms and uploads.',kw:'compress kb size reduce photo form upload'},
+ {id:'passport',cat:'Photo',icon:'passport',name:'Passport Photo Maker',desc:'Crop your photo to passport size and download a print sheet with multiple copies.',kw:'passport photo print sheet id size'},
+ {id:'convert',cat:'Image',icon:'convert',name:'JPG / PNG / WebP Converter',desc:'Convert one or many images between JPG, PNG and WebP. Bulk ZIP download included.',kw:'convert jpg png webp format bulk'},
+ {id:'split',cat:'Print & Album',icon:'split',name:'Album Spread Splitter',desc:'Split a 12×36 wedding album spread at the exact centre into left and right 12×18 pages.',kw:'album spread split 12x36 12x18 wedding page'},
+ {id:'banner',cat:'Print & Album',icon:'banner',name:'Banner Size & DPI Calculator',desc:'Enter banner size and viewing distance — get the right DPI and pixel size for sharp print.',kw:'banner flex dpi pixel size print calculator'},
+ {id:'imgpdf',cat:'PDF',icon:'imgpdf',name:'Image to PDF',desc:'Turn multiple photos into one PDF. Reorder pages, choose A4 or fit-to-image.',kw:'image jpg photo to pdf make'},
+ {id:'pdfmerge',cat:'PDF',icon:'pdfmerge',name:'PDF Merge',desc:'Join multiple PDF files into one. Reorder or remove files before merging.',kw:'merge join combine pdf'},
+ {id:'walink',cat:'Business',icon:'wa',name:'WhatsApp Link Generator',desc:'Create a wa.me link with a ready message for your shop, poster or bio.',kw:'whatsapp link wa.me message generator shop'},
+ {id:'qr',cat:'Business',icon:'qr',name:'QR Code Generator',desc:'Make a QR code for any link or text, in your colours, download as PNG.',kw:'qr code generator link upi shop'},
+ {id:'greeting',cat:'Social',icon:'greeting',name:'Festival Greeting Maker',desc:'Beautiful festival greeting cards with your name and message. Download and share.',kw:'festival greeting card durga puja diwali eid new year wishes'}
 ];
 const CATS=['All',...new Set(TOOLS.map(t=>t.cat))];
 
@@ -97,7 +97,7 @@ let activeCat='All';
 function toolCard(t){
   const b=document.createElement('button');b.type='button';b.className='tool-card';
   b.innerHTML=`<span class="tool-ico">${icon(t.icon)}</span><span class="tool-tag">${t.cat}</span>
-    <h3>${t.name}<span class="bn">${t.bn}</span></h3><p>${t.desc}</p><strong>Open tool →</strong>`;
+    <h3>${t.name}</h3><p>${t.desc}</p><strong>Open tool →</strong>`;
   b.addEventListener('click',()=>{location.hash='#tool/'+t.id;});
   return b;
 }
@@ -105,7 +105,7 @@ function renderHome(){
   const q=($('#toolSearch').value||'').trim().toLowerCase();
   const grid=$('#toolGrid');grid.innerHTML='';
   const list=TOOLS.filter(t=>(activeCat==='All'||t.cat===activeCat)&&
-    (!q||(t.name+' '+t.bn+' '+t.desc+' '+t.kw).toLowerCase().includes(q)));
+    (!q||(t.name+' '+t.desc+' '+t.kw).toLowerCase().includes(q)));
   list.forEach(t=>grid.appendChild(toolCard(t)));
   $('#noResults').hidden=list.length>0;
   const chips=$('#catChips');chips.innerHTML='';
@@ -145,7 +145,7 @@ function route(){
   }
 }
 function toolShell(tool,steps,bodyHtml){
-  return `<div class="tool-head"><h1>${tool.name}<span class="bn">${tool.bn}</span></h1><p>${tool.desc}</p></div>
+  return `<div class="tool-head"><h1>${tool.name}</h1><p>${tool.desc}</p></div>
   <ol class="steps">${steps.map((s,i)=>`<li><b>${i+1}.</b> ${s}</li>`).join('')}</ol>
   <div class="panel">${bodyHtml}</div>
   <p class="muted" style="color:var(--muted)">Private: this tool runs fully in your browser. Your file is never uploaded.</p>`;
@@ -181,7 +181,7 @@ function segWire(containerId,onPick){
 function toolCompress(tool,mount){
   mount.innerHTML=toolShell(tool,['Choose photo','Pick target size','Download'],`
     ${dropHtml('cmp','Choose a photo to compress','image/*',false)}
-    <div class="field"><label>Target size · লক্ষ্য সাইজ</label>
+    <div class="field"><label>Target size</label>
       <div class="seg" id="cmpSeg" role="group" aria-label="Target size">
         <button type="button" data-value="20" aria-pressed="false">20 KB</button>
         <button type="button" data-value="50" aria-pressed="true">50 KB</button>
@@ -698,7 +698,7 @@ function toolWaLink(tool,mount){
     setMsg('waErr','');$('#waOut').hidden=false;
     $('#waLink').textContent=link;
     $('#waOpen').href=link;
-    if(window.QRious)new QRious({element:$('#waQr'),value:link,size:520,foreground:'#7a1220',background:'#ffffff',padding:16});
+    if(window.QRious)new QRious({element:$('#waQr'),value:link,size:520,foreground:'#000000',background:'#ffffff',padding:16});
   }
   ['waNum','waMsg'].forEach(id=>$('#'+id).addEventListener('input',update));
   $('#waCopy').addEventListener('click',async()=>{
@@ -718,7 +718,7 @@ function toolQr(tool,mount){
     <div class="field"><label for="qrText">Link or text</label>
       <textarea id="qrText" placeholder="https://somendrapaul.vercel.app"></textarea></div>
     <div class="row">
-      <div class="field"><label for="qrFg">QR colour</label><input id="qrFg" type="color" value="#7a1220"></div>
+      <div class="field"><label for="qrFg">QR colour</label><input id="qrFg" type="color" value="#000000"></div>
       <div class="field"><label for="qrBg">Background</label><input id="qrBg" type="color" value="#ffffff"></div>
       <div class="field"><label for="qrSize">Download size</label>
         <select id="qrSize"><option value="512">512 px</option><option value="1024" selected>1024 px (print)</option><option value="2048">2048 px (large print)</option></select></div>
@@ -751,12 +751,12 @@ function toolQr(tool,mount){
 
 /* ---------- 10. Festival Greeting Maker ---------- */
 const GREET_TEMPLATES=[
- {id:'puja',label:'Durga Puja',festival:'শুভ শারদীয়া',sub:'Durga Puja Greetings',c1:'#8f0f1d',c2:'#d97706',accent:'#f3d489'},
- {id:'diwali',label:'Diwali',festival:'শুভ দীপাবলি',sub:'Happy Diwali',c1:'#1e1b4b',c2:'#7c2d12',accent:'#fbbf24'},
- {id:'newyear',label:'Bengali New Year',festival:'শুভ নববর্ষ',sub:'Poila Boishakh Greetings',c1:'#7f1d1d',c2:'#b45309',accent:'#fde68a'},
- {id:'eid',label:'Eid',festival:'ঈদ মোবারক',sub:'Eid Mubarak',c1:'#064e3b',c2:'#0f766e',accent:'#f3d489'},
- {id:'christmas',label:'Christmas',festival:'শুভ বড়দিন',sub:'Merry Christmas',c1:'#14532d',c2:'#7f1d1d',accent:'#fde68a'},
- {id:'birthday',label:'Birthday',festival:'শুভ জন্মদিন',sub:'Happy Birthday',c1:'#831843',c2:'#be185d',accent:'#fbcfe8'}
+ {id:'puja',label:'Durga Puja',festival:'Shubho Sharodiya',sub:'Durga Puja Greetings',c1:'#000000',c2:'#333333',accent:'#ffffff'},
+ {id:'diwali',label:'Diwali',festival:'Shubh Deepavali',sub:'Happy Diwali',c1:'#111111',c2:'#444444',accent:'#ffffff'},
+ {id:'newyear',label:'Bengali New Year',festival:'Shubho Noboborsho',sub:'Poila Boishakh Greetings',c1:'#000000',c2:'#555555',accent:'#ffffff'},
+ {id:'eid',label:'Eid',festival:'Eid Mubarak',sub:'Eid Mubarak',c1:'#111111',c2:'#333333',accent:'#ffffff'},
+ {id:'christmas',label:'Christmas',festival:'Merry Christmas',sub:'Merry Christmas',c1:'#000000',c2:'#444444',accent:'#ffffff'},
+ {id:'birthday',label:'Birthday',festival:'Happy Birthday',sub:'Happy Birthday',c1:'#111111',c2:'#555555',accent:'#ffffff'}
 ];
 function toolGreeting(tool,mount){
   mount.innerHTML=toolShell(tool,['Pick festival template','Write name & message','Download & share'],`
@@ -811,7 +811,7 @@ function toolGreeting(tool,mount){
     ctx.font='700 44px Georgia, serif';
     ctx.fillText(tpl.sub.toUpperCase(),S/2,215);
     ctx.fillStyle='#ffffff';
-    ctx.font='700 118px "Noto Serif Bengali","Noto Sans Bengali",Georgia,serif';
+    ctx.font='700 118px Georgia,serif';
     const festival=$('#grFestival').value.trim()||tpl.festival;
     wrapText(ctx,festival,S/2,400,S-220,140,2);
     /* divider */
@@ -822,13 +822,13 @@ function toolGreeting(tool,mount){
     const msg=$('#grMsg').value.trim();
     if(msg){
       ctx.fillStyle='rgba(255,255,255,0.94)';
-      ctx.font='400 42px Georgia,"Noto Sans Bengali",serif';
+      ctx.font='400 42px Georgia,serif';
       wrapText(ctx,msg,S/2,660,S-260,60,4);
     }
     const name=$('#grName').value.trim();
     if(name){
       ctx.fillStyle=tpl.accent;
-      ctx.font='700 52px Georgia,"Noto Sans Bengali",serif';
+      ctx.font='700 52px Georgia,serif';
       wrapText(ctx,'— '+name+' —',S/2,950,S-220,64,2);
     }
     blob=await canvasBlob(c,'image/png');
