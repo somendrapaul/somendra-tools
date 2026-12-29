@@ -1,12 +1,13 @@
 /* Wedding Album Maker — editor layout (black & white UI, album colours are user-chosen) */
-#toolMount.alb-mount{width:min(1420px,96vw);margin-left:50%;transform:translateX(-50%)}
-.alb{display:grid;gap:1rem}
+#toolMount.alb-mount{width:min(1420px,96vw);max-width:96vw;min-width:0;margin-left:50%;transform:translateX(-50%);overflow-x:clip}
+.alb{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;min-width:0;max-width:100%}
+.alb-card,.alb-editor,.alb-editor>*,.alb-canvas-wrap{min-width:0;max-width:100%}
 .alb-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow);padding:1.1rem}
 .alb-card h2{margin:.1rem 0 .7rem;font-size:1.15rem}
 .alb-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 .alb-head .muted,.alb .muted{color:var(--muted)}
-.alb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.2rem 1rem}
+.alb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:.2rem 1rem}
 .alb .field{margin:.55rem 0}
 .alb-check{display:flex;align-items:center;gap:.55rem;font-weight:700;min-height:50px;cursor:pointer}
 .alb-check input{width:22px;height:22px;accent-color:#000}
@@ -18,7 +19,7 @@
 .alb-stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}
 .alb-stats span{background:var(--cream2);border:1px solid var(--line);border-radius:999px;
   padding:.35rem .8rem;font-weight:700;font-size:.92rem}
-.alb-tray{display:flex;gap:.7rem;overflow-x:auto;padding:.35rem .1rem .7rem;scrollbar-width:thin}
+.alb-tray{display:flex;max-width:100%;gap:.7rem;overflow-x:auto;padding:.35rem .1rem .7rem;scrollbar-width:thin}
 .alb-tray-empty{color:var(--muted);padding:.6rem 0}
 .alb-photo{flex:0 0 118px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream)}
 .alb-photo.used{border-color:var(--ink)}
@@ -29,14 +30,14 @@
 .alb-photo .alb-pbtns{display:flex;gap:.35rem;padding:0 .45rem .5rem}
 .alb-photo .alb-pbtns button{flex:1;min-height:36px;border-radius:9px;border:1px solid var(--line);
   background:var(--card);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
-.alb-editor{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1rem;align-items:start}
+.alb-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:1rem;align-items:start}
 .alb-canvas-wrap{background:repeating-conic-gradient(#e8e8e8 0% 25%,#f7f7f7 0% 50%) 0 0/22px 22px;
   border:1px solid var(--line);border-radius:14px;padding:.7rem}
 [data-theme="dark"] .alb-canvas-wrap{background:repeating-conic-gradient(#1a1a1a 0% 25%,#111 0% 50%) 0 0/22px 22px}
-#albCanvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22);cursor:pointer}
+#albCanvas{width:100%;max-width:100%;height:auto;display:block;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22);cursor:pointer}
 .alb-nav{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between;margin-top:.8rem}
 .alb-nav .grp{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
-.alb-strip{display:flex;gap:.65rem;overflow-x:auto;padding:.8rem .1rem .35rem;scrollbar-width:thin}
+.alb-strip{display:flex;max-width:100%;gap:.65rem;overflow-x:auto;padding:.8rem .1rem .35rem;scrollbar-width:thin}
 .alb-thumb{flex:0 0 168px;border:2px solid var(--line);border-radius:12px;background:var(--cream);
   padding:.4rem;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
 .alb-thumb[aria-pressed="true"]{border-color:var(--ink)}
@@ -52,7 +53,7 @@
 .alb-slider-val{font-weight:700;color:var(--muted);font-size:.88rem}
 .alb-tips{margin:.5rem 0 0;padding-left:1.15rem;color:var(--muted);font-size:.92rem}
 @media (max-width:900px){
-  .alb-editor{grid-template-columns:1fr}
+  .alb-editor{grid-template-columns:minmax(0,1fr)}
   .alb-side{position:static}
   #toolMount.alb-mount{width:100%;margin-left:0;transform:none}
 }

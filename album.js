@@ -479,7 +479,7 @@ function toolAlbum(tool,mount){
       b.appendChild(c);b.appendChild(label);
       b.addEventListener('click',()=>selectSpread(i));
       strip.appendChild(b);
-      renderSpread(c,sp,{widthPx:420});
+      renderSpread(c,sp,{widthPx:360});
     });
   }
   function renderPreview(){
@@ -597,7 +597,7 @@ function toolAlbum(tool,mount){
       const files=[];
       for(let i=0;i<10;i++){
         const portrait=i%4===2;
-        const c=makeCanvas(portrait?1067:1600,portrait?1600:1067);
+        const c=makeCanvas(portrait?800:1200,portrait?1200:800);
         const ctx=c.getContext('2d'),[a,b]=palettes[i];
         const g=ctx.createLinearGradient(0,0,c.width,c.height);
         g.addColorStop(0,a);g.addColorStop(1,b);
@@ -610,13 +610,14 @@ function toolAlbum(tool,mount){
         ctx.fillText('Sample '+(i+1),c.width/2,c.height/2);
         ctx.font='400 '+Math.round(c.width*.032)+'px Arial,sans-serif';
         ctx.fillText('Replace with your wedding photos',c.width/2,c.height/2+c.width*.07);
-        const blob=await canvasBlob(c,'image/jpeg',0.9);
+        const blob=await canvasBlob(c,'image/jpeg',0.85);
         files.push(new File([blob],'sample-'+String(i+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'}));
       }
       if(!el('albTitle').value.trim())el('albTitle').value='Couple Name';
       if(!el('albSubtitle').value.trim())el('albSubtitle').value='Wedding Date';
+      const hadSpreads=state.spreads.length>0;
       await addFiles(files);
-      autoBuild();
+      if(hadSpreads)autoBuild(); /* addFiles already auto-builds a fresh album */
     }catch(e){setMsg('albMsg','Sample could not be created: '+e.message);}
     state.busy=false;
   }
