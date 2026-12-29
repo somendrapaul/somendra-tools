@@ -12,4 +12,15 @@
   <url><loc>https://somendra-tools.vercel.app/#tool/walink</loc><priority>0.8</priority></url>
   <url><loc>https://somendra-tools.vercel.app/#tool/qr</loc><priority>0.8</priority></url>
   <url><loc>https://somendra-tools.vercel.app/#tool/greeting</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/album</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/resize</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/crop</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/bgremove</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/watermark</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/joiner</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/collage</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/signature</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/profile</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/adjust</loc><priority>0.8</priority></url>
+  <url><loc>https://somendra-tools.vercel.app/#tool/pdfsplit</loc><priority>0.8</priority></url>
 </urlset>
