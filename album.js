@@ -597,21 +597,19 @@ function toolAlbum(tool,mount){
       const files=[];
       for(let i=0;i<10;i++){
         const portrait=i%4===2;
-        const c=makeCanvas(portrait?800:1200,portrait?1200:800);
-        const ctx=c.getContext('2d'),[a,b]=palettes[i];
-        const g=ctx.createLinearGradient(0,0,c.width,c.height);
-        g.addColorStop(0,a);g.addColorStop(1,b);
-        ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
-        ctx.fillStyle='rgba(255,255,255,.28)';
-        ctx.beginPath();ctx.arc(c.width*.72,c.height*.3,c.width*.2,0,7);ctx.fill();
-        ctx.beginPath();ctx.arc(c.width*.24,c.height*.78,c.width*.15,0,7);ctx.fill();
-        ctx.fillStyle='rgba(255,255,255,.92)';ctx.textAlign='center';
-        ctx.font='700 '+Math.round(c.width*.07)+'px Georgia,serif';
-        ctx.fillText('Sample '+(i+1),c.width/2,c.height/2);
-        ctx.font='400 '+Math.round(c.width*.032)+'px Arial,sans-serif';
-        ctx.fillText('Replace with your wedding photos',c.width/2,c.height/2+c.width*.07);
-        const blob=await canvasBlob(c,'image/jpeg',0.85);
-        files.push(new File([blob],'sample-'+String(i+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'}));
+        const W=portrait?800:1200,H=portrait?1200:800;
+        const [a,b]=palettes[i];
+        /* Instant vector sample photos: no slow JPEG encoding on phones. */
+        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'
+          +'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+          +'<stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>'
+          +'<rect width="'+W+'" height="'+H+'" fill="url(#g)"/>'
+          +'<circle cx="'+(W*.72)+'" cy="'+(H*.3)+'" r="'+(W*.2)+'" fill="rgba(255,255,255,.28)"/>'
+          +'<circle cx="'+(W*.24)+'" cy="'+(H*.78)+'" r="'+(W*.15)+'" fill="rgba(255,255,255,.28)"/>'
+          +'<text x="50%" y="50%" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="'+Math.round(W*.07)+'" fill="rgba(255,255,255,.95)">Sample '+(i+1)+'</text>'
+          +'<text x="50%" y="'+(H/2+W*.07)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+Math.round(W*.032)+'" fill="rgba(255,255,255,.9)">Replace with your wedding photos</text>'
+          +'</svg>';
+        files.push(new File([svg],'sample-'+String(i+1).padStart(2,'0')+'.svg',{type:'image/svg+xml'}));
       }
       if(!el('albTitle').value.trim())el('albTitle').value='Couple Name';
       if(!el('albSubtitle').value.trim())el('albSubtitle').value='Wedding Date';

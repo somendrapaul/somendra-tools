@@ -1,5 +1,5 @@
 /* Somendra Paul Studio Tools — offline shell cache */
-const CACHE = 'spt-v3';
+const CACHE = 'spt-v4';
 const SHELL = [
   './',
   './index.html',
