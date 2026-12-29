@@ -1,9 +1,11 @@
 /* Somendra Paul Studio Tools — offline shell cache */
-const CACHE = 'spt-v1';
+const CACHE = 'spt-v2';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './album.css',
+  './album.js',
   './app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',

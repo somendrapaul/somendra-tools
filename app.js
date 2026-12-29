@@ -9,6 +9,7 @@ const ICONS={
  compress:'<path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
  passport:'<circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.4-3.2 4-4.6 7-4.6S17.6 16.8 19 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  convert:'<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ album:'<path d="M4 4a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20a2 2 0 0 1 2-2h14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="8" r="1.6" fill="currentColor"/><path d="M7 15l3.5-3.5L13 14l2-2 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  split:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>',
  banner:'<rect x="3" y="6" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20h18M7 18v2M12 18v2M17 18v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  imgpdf:'<rect x="3" y="4" width="13" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="currentColor"/><path d="M4 18l4.5-4.5L12 17l2.5-2.5L19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 4v6M16.5 7.5L19 10l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -20,6 +21,7 @@ const ICONS={
 const icon=n=>`<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">${ICONS[n]||''}</svg>`;
 
 const TOOLS=[
+ {id:'album',cat:'Print & Album',icon:'album',name:'Wedding Album Maker',desc:'Auto-build 12×36 wedding album spreads from your photos, edit layouts and export print-ready JPG, PDF or ZIP.',kw:'album maker wedding album design software 12x36 auto layout spreads print'},
  {id:'compress',cat:'Image',icon:'compress',name:'Image Compressor to KB',desc:'Shrink any photo to 20KB, 50KB, 100KB or your own size for forms and uploads.',kw:'compress kb size reduce photo form upload'},
  {id:'passport',cat:'Photo',icon:'passport',name:'Passport Photo Maker',desc:'Crop your photo to passport size and download a print sheet with multiple copies.',kw:'passport photo print sheet id size'},
  {id:'convert',cat:'Image',icon:'convert',name:'JPG / PNG / WebP Converter',desc:'Convert one or many images between JPG, PNG and WebP. Bulk ZIP download included.',kw:'convert jpg png webp format bulk'},
@@ -844,10 +846,11 @@ function toolGreeting(tool,mount){
 }
 
 /* ---------- Mount + init ---------- */
-const TOOL_FNS={compress:toolCompress,passport:toolPassport,convert:toolConvert,split:toolSplit,
+const TOOL_FNS={album:toolAlbum,compress:toolCompress,passport:toolPassport,convert:toolConvert,split:toolSplit,
   banner:toolBanner,imgpdf:toolImgPdf,pdfmerge:toolPdfMerge,walink:toolWaLink,qr:toolQr,greeting:toolGreeting};
 function mountTool(tool){
   const mount=$('#toolMount');mount.innerHTML='';
+  mount.className=tool.id==='album'?'alb-mount':'';
   TOOL_FNS[tool.id](tool,mount);
 }
 function init(){
